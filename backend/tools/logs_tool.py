@@ -1,15 +1,13 @@
 import json
-import os
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import PromptTemplate
 from langchain_core.tools import tool
 from langchain_core.output_parsers import StrOutputParser
 from dotenv import load_dotenv
+from config import LOGS_PATH
 
 load_dotenv()
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
-COMPLAINTS_PATH = os.path.join(BASE_DIR, "data/logs/complaints.json")
 
 #  Outside tool — initialized once
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
@@ -42,7 +40,7 @@ def logs_tool(question: str) -> str:
     - product issues
     - analyzing complaint logs
     """
-    with open(COMPLAINTS_PATH, "r") as f:
+    with open(LOGS_PATH, "r") as f:
         logs = json.load(f)
 
     context = "\n".join([str(log) for log in logs])

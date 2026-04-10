@@ -1,15 +1,12 @@
 from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
-import os
 import sqlite3
 from langchain_core.prompts import PromptTemplate
 from dotenv import load_dotenv
+from config import DB_PATH
 import re
 
 load_dotenv()
-
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
-DB_PATH = os.path.join(BASE_DIR, "data/db/database.db")
 
 
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
@@ -58,7 +55,7 @@ FORBIDDEN = ["DELETE", "UPDATE", "INSERT", "DROP", "ALTER"]
 
 
 def run_sql(query: str) -> str:
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(str(DB_PATH))
     cursor = conn.cursor()
     try:
         cursor.execute(query)

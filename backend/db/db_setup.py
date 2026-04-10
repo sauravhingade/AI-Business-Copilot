@@ -1,13 +1,12 @@
 import sqlite3
+from config import DB_PATH
 
-import os
-
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+# BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
 
 # Ensure directory exists
-os.makedirs(os.path.join(BASE_DIR, "data/db"), exist_ok=True)
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-conn = sqlite3.connect("data/db/database.db")
+conn = sqlite3.connect(str(DB_PATH))
 cursor = conn.cursor()
 
 # Enable foreign key support

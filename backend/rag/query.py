@@ -8,12 +8,10 @@ from langchain_core.runnables import (
     RunnableLambda,
 )
 from langchain_core.output_parsers import StrOutputParser
+from config import VECTOR_DB_PATH
 
-
-import os
 
 load_dotenv()
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
 
 prompt = PromptTemplate(
     template="""You are a professional AI customer support assistant.
@@ -46,7 +44,7 @@ def get_retriever():
     embedding = OpenAIEmbeddings()
 
     db = Chroma(
-        persist_directory=os.path.join(BASE_DIR, "vector_db"),
+        persist_directory=str(VECTOR_DB_PATH),
         embedding_function=embedding,
     )
 

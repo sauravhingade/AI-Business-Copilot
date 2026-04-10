@@ -30,13 +30,28 @@ An AI-powered assistant that helps analyze business data, answer queries, and pr
 
 ## 📁 Project Structure
 
-backend/
-agent/
-tools/
-rag/
-frontend/
-app.py
-main.py
+
+AI_COPILOT/
+├── backend/
+│   ├── agent/             
+│   │   └── agent.py       
+│   ├── db/                
+│   ├── rag/               
+│   │   ├── ingest.py      
+│   │   └── query.py       
+│   ├── tools/             
+│   └── api.py         
+├── data/                  
+├── frontend/              
+│   └── app.py             
+├── vector_db/        
+├── .env                   
+├── .env.example           
+├── .gitignore             
+├── main.py                
+├── README.md              
+├── requirements.txt       
+
 
 
 ---

@@ -1,11 +1,7 @@
 from langchain_core.tools import tool
 import sqlite3
-import os
 import json
-
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
-DB_PATH = os.path.join(BASE_DIR, "data/db/database.db")
-LOGS_PATH = os.path.join(BASE_DIR, "data/logs/complaints.json")
+from config import DB_PATH, LOGS_PATH
 
 
 @tool
@@ -20,7 +16,7 @@ def analytics_tool(input: str = "") -> str:
     Input is optional.
     """
 
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(str(DB_PATH))
     cursor = conn.cursor()
 
     try:
@@ -54,7 +50,7 @@ def analytics_tool(input: str = "") -> str:
         # ─────────────────────────────
         # 4. LOAD LOGS (COMPLAINTS)
         # ─────────────────────────────
-        if os.path.exists(LOGS_PATH):
+        if LOGS_PATH.exists():
             with open(LOGS_PATH, "r") as f:
                 logs = json.load(f)
         else:
