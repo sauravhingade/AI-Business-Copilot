@@ -56,7 +56,7 @@ if user_input:
                 print(f"─────────────\n")
 
                 # ✅ Show debug in UI too (remove after fixing)
-                st.caption(f"Status: {res.status_code} | Response: {res.text[:200]}")
+                # st.caption(f"Status: {res.status_code} | Response: {res.text[:200]}")
 
                 if res.status_code == 200:
                     data = res.json()
