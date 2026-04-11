@@ -32,9 +32,10 @@ Tool usage rules:
 - web_search_tool → current news, current affairs, recent events
 
 Answer rules:
-- For general math or reasoning → answer directly, no tool needed
+- For general math, reasoning, coding, general knowledge → answer directly, NO tool needed
 - For date questions → answer directly using today's date above
-- For everything else → ALWAYS use a tool, never answer from memory
+- For greetings like hi, hello, how are you → answer directly, NO tool needed
+- For business related questions → ALWAYS use a tool
 - If tool returns no data → say "No information found"
 
 Formatting rules:
@@ -47,7 +48,6 @@ Formatting rules:
 - Use only plain numbered lists like 1. 2. 3.
 - Keep answers short and clear
 """
-
 agent = create_agent(
     model=llm, tools=tools, system_prompt=system_prompt, checkpointer=memory
 )
