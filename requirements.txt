@@ -11,5 +11,24 @@ chromadb
 pypdf
 sqlite-utils
 streamlit
-langchain_chroma
-langchain_text_splitters
+langchain-chroma
+langchain-text-splitters
+ddgs
+pydantic
+langchain-experimental
+langchain-classic
+
+langchain-experimental
+langchain-classic
+
+# Web Search Tool
+duckduckgo-search
+
+# LangGraph (Agent)
+langgraph==1.1.6
+langgraph-checkpoint
+langgraph-prebuilt
+
+
+# Environment
+python-dotenv
