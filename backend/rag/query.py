@@ -58,7 +58,7 @@ def get_retriever():
     # )
     retriever = db.as_retriever(
         search_type="similarity",
-        search_kwargs={"k": 5},
+        search_kwargs={"k": 10},
     )
 
     return retriever
