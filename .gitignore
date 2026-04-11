@@ -1,16 +1,11 @@
 # Environment
 .env
 
-# Vector DB (large files, rebuild from ingest.py)
-vector_db/
-
 # Python cache
 __pycache__/
 *.pyc
 *.pyo
 
-# Database (optional — if contains sensitive data)
-data/db/database.db
 
 # Virtual environment
 venv/
