@@ -55,20 +55,25 @@ FORBIDDEN = ["DELETE", "UPDATE", "INSERT", "DROP", "ALTER"]
 
 
 def run_sql(query: str) -> str:
-    conn = sqlite3.connect(str(DB_PATH))
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     try:
         cursor.execute(query)
         rows = cursor.fetchall()
         if not rows:
             return "No results found."
-        # ✅ Return readable table with column names
+
         columns = [desc[0] for desc in cursor.description]
-        result = [" | ".join(columns)]
-        result.append("-" * 50)
+
+        # ✅ Proper markdown table format
+        header = "| " + " | ".join(columns) + " |"
+        separator = "| " + " | ".join(["---"] * len(columns)) + " |"
+        data_rows = []
         for row in rows:
-            result.append(" | ".join(str(v) for v in row))
-        return "\n".join(result)
+            data_rows.append("| " + " | ".join(str(v) for v in row) + " |")
+
+        return "\n".join([header, separator] + data_rows)
+
     except Exception as e:
         print(f"❌ SQL ERROR       : {str(e)}")
         print(f"❌ QUERY THAT FAILED: {query}")
